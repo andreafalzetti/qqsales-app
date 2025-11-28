@@ -5,23 +5,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold tracking-tight transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-[#4f46e5] via-[#22d3ee] to-[#14b8a6] text-white shadow-[0_10px_50px_-20px_rgba(34,211,238,0.75)] hover:brightness-110",
+          "bg-foreground text-background hover:bg-foreground/90",
+        secondary:
+          "bg-muted text-foreground hover:bg-muted/80",
         ghost:
-          "border border-border/80 bg-muted/40 text-foreground hover:border-foreground/40 hover:bg-muted/70",
+          "text-muted-foreground hover:text-foreground hover:bg-muted/50",
         outline:
-          "border border-border text-foreground bg-background hover:border-foreground/60 hover:bg-muted/60",
-        subtle: "bg-white/5 text-foreground hover:bg-white/10",
+          "border border-border bg-transparent text-foreground hover:bg-muted hover:border-border",
+        destructive:
+          "bg-red-500 text-white hover:bg-red-600",
       },
       size: {
-        default: "h-11 px-5",
-        sm: "h-9 px-3 text-sm",
-        lg: "h-12 px-6 text-base",
-        icon: "h-10 w-10",
+        default: "h-10 px-4",
+        sm: "h-8 px-3 text-xs",
+        lg: "h-11 px-6",
+        icon: "h-9 w-9",
       },
     },
     defaultVariants: {

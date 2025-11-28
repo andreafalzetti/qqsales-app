@@ -1,14 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050507;
-  --foreground: #f8fafc;
-  --muted: #0a0b10;
-  --muted-foreground: #9ca3af;
-  --card: #0b0c12;
-  --border: #1f242d;
-  --ring: #22d3ee;
-  --accent: #14b8a6;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --muted: #171717;
+  --muted-foreground: #a1a1aa;
+  --card: #0a0a0a;
+  --border: #262626;
+  --ring: #fafafa;
+  --accent: #fafafa;
+}
+
+.light {
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --ring: #0a0a0a;
+  --accent: #0a0a0a;
 }
 
 @theme inline {
@@ -32,10 +43,7 @@
 }
 
 body {
-  background: radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.12), transparent 30%),
-    radial-gradient(circle at 80% 0%, rgba(34, 211, 238, 0.12), transparent 25%),
-    radial-gradient(circle at 50% 90%, rgba(20, 184, 166, 0.14), transparent 30%),
-    linear-gradient(180deg, #050507 0%, #06060a 60%, #040406 100%);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   min-height: 100vh;
@@ -46,9 +54,12 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0, transparent 45%);
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.6), transparent 65%);
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120, 119, 198, 0.12), transparent);
   pointer-events: none;
+}
+
+.light body::before {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120, 119, 198, 0.08), transparent);
 }
 
 a {
@@ -56,23 +67,36 @@ a {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.18);
+  background: rgba(250, 250, 250, 0.15);
   color: var(--foreground);
 }
 
 .glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(23, 23, 23, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(12px);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light ::selection {
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .grid-mask {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.45), transparent 60%);
-  opacity: 0.35;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 0, 0, 0.35), transparent 70%);
   pointer-events: none;
+}
+
+.light .grid-mask {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
 }
