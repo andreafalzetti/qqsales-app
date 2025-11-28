@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050507;
+  --foreground: #f8fafc;
+  --muted: #0a0b10;
+  --muted-foreground: #9ca3af;
+  --card: #0b0c12;
+  --border: #1f242d;
+  --ring: #22d3ee;
+  --accent: #14b8a6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.12), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(34, 211, 238, 0.12), transparent 25%),
+    radial-gradient(circle at 50% 90%, rgba(20, 184, 166, 0.14), transparent 30%),
+    linear-gradient(180deg, #050507 0%, #06060a 60%, #040406 100%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0, transparent 45%);
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.6), transparent 65%);
+  pointer-events: none;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--foreground);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.grid-mask {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.45), transparent 60%);
+  opacity: 0.35;
+  pointer-events: none;
+}
