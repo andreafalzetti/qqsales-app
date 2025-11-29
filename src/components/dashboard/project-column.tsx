@@ -1,4 +1,7 @@
-import { ChevronDown, CheckCircle2 } from "lucide-react";
+"use client";
+
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,6 +14,7 @@ type ProjectColumnProps = {
   emptyCopy: string;
   action?: (projectId: string) => void;
   ctaLabel: string;
+  isJoinedList?: boolean;
 };
 
 export function ProjectColumn({
@@ -19,7 +23,14 @@ export function ProjectColumn({
   emptyCopy,
   action,
   ctaLabel,
+  isJoinedList = false,
 }: ProjectColumnProps) {
+  const router = useRouter();
+
+  const handleViewProject = (projectId: string) => {
+    router.push(`/projects/${projectId}`);
+  };
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
@@ -60,12 +71,17 @@ export function ProjectColumn({
                     <Button size="sm" onClick={() => action(project.id)}>
                       {ctaLabel}
                     </Button>
-                  ) : (
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
-                      Joined
-                    </div>
-                  )}
+                  ) : isJoinedList ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleViewProject(project.id)}
+                      className="gap-1"
+                    >
+                      {ctaLabel}
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </Button>
+                  ) : null}
                 </div>
               </div>
             </div>

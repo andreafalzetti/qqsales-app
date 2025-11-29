@@ -122,6 +122,7 @@ export default function ProjectsPage() {
               projects={joinedProjects}
               emptyCopy="No projects joined yet."
               ctaLabel="View"
+              isJoinedList
             />
             <ProjectColumn
               title="Available Projects"
